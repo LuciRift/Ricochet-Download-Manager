@@ -1,0 +1,16 @@
+<!--
+  x64 is declared because WinUI builds per architecture; without a matching
+  solution configuration `dotnet build -p:Platform=x64` is refused.
+-->
+<Solution>
+  <Configurations>
+    <Platform Name="x64" />
+  </Configurations>
+  <Folder Name="/src/">
+    <Project Path="src/Ricochet.Core/Ricochet.Core.csproj" />
+    <Project Path="src/Ricochet.App/Ricochet.App.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/Ricochet.Core.Tests/Ricochet.Core.Tests.csproj" />
+  </Folder>
+</Solution>

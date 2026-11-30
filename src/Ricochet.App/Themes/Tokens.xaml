@@ -1,0 +1,148 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    The website's design tokens, as XAML.
+
+    Ported from src/css/tokens.css, value for value, so the console and the
+    store cannot drift into looking like two products. The vocabulary is kept
+    deliberately: ink is the page, panel is an opaque sheet laid on it, film is
+    a translucent wash. Changing a colour here means changing it in tokens.css
+    too, and the other way round.
+
+    Dark only, because the site is. App.xaml asks for the dark theme so the
+    few stock controls left (scroll bars, the password reveal) draw dark as
+    well, whatever Windows itself is set to.
+
+    The accent family is the exception: it is a site setting, fetched from
+    /api/staff/me and written over these defaults at runtime by
+    Design/ThemeBrushes.cs. The values below are the stylesheet's own
+    fallback, #1f6feb with #619fff, and ThemeBrushes paints over them before
+    the window first draws. The console is one hue: the second tone is always
+    a lighter tint of the accent, never a rotated companion, so there is no
+    violet anywhere in it.
+-->
+<ResourceDictionary
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <!-- Neutrals, darkest first. -->
+    <Color x:Key="InkColor">#FF04050A</Color>
+    <Color x:Key="Ink2Color">#FF080A12</Color>
+    <Color x:Key="PanelColor">#FF0E111A</Color>
+    <Color x:Key="Panel2Color">#FF151925</Color>
+    <Color x:Key="LineColor">#FF212637</Color>
+
+    <!-- Translucent washes: white at 3.5, 6, 8.5 and 12 per cent. -->
+    <Color x:Key="Film1Color">#09FFFFFF</Color>
+    <Color x:Key="Film2Color">#0FFFFFFF</Color>
+    <Color x:Key="Film3Color">#16FFFFFF</Color>
+    <Color x:Key="Film4Color">#1FFFFFFF</Color>
+    <Color x:Key="LineSoftColor">#12FFFFFF</Color>
+
+    <!-- Text. -->
+    <Color x:Key="FgColor">#FFF5F7FC</Color>
+    <Color x:Key="Fg2Color">#FFA6ACC0</Color>
+    <Color x:Key="Fg3Color">#FF6E748C</Color>
+
+    <!-- Status. -->
+    <Color x:Key="OkColor">#FF34D399</Color>
+    <Color x:Key="WarnColor">#FFFBBF24</Color>
+    <Color x:Key="BadColor">#FFF87171</Color>
+
+    <!-- The accent pair, the stylesheet's fallback. Overwritten at runtime. -->
+    <Color x:Key="AccentColor">#FF1F6FEB</Color>
+    <Color x:Key="Accent2Color">#FF619FFF</Color>
+
+    <SolidColorBrush x:Key="InkBrush" Color="{StaticResource InkColor}" />
+    <SolidColorBrush x:Key="Ink2Brush" Color="{StaticResource Ink2Color}" />
+    <SolidColorBrush x:Key="PanelBrush" Color="{StaticResource PanelColor}" />
+    <SolidColorBrush x:Key="Panel2Brush" Color="{StaticResource Panel2Color}" />
+    <SolidColorBrush x:Key="LineBrush" Color="{StaticResource LineColor}" />
+    <SolidColorBrush x:Key="LineSoftBrush" Color="{StaticResource LineSoftColor}" />
+
+    <SolidColorBrush x:Key="Film1Brush" Color="{StaticResource Film1Color}" />
+    <SolidColorBrush x:Key="Film2Brush" Color="{StaticResource Film2Color}" />
+    <SolidColorBrush x:Key="Film3Brush" Color="{StaticResource Film3Color}" />
+    <SolidColorBrush x:Key="Film4Brush" Color="{StaticResource Film4Color}" />
+
+    <SolidColorBrush x:Key="FgBrush" Color="{StaticResource FgColor}" />
+    <SolidColorBrush x:Key="Fg2Brush" Color="{StaticResource Fg2Color}" />
+    <SolidColorBrush x:Key="Fg3Brush" Color="{StaticResource Fg3Color}" />
+    <SolidColorBrush x:Key="WhiteBrush" Color="#FFFFFFFF" />
+
+    <SolidColorBrush x:Key="OkBrush" Color="{StaticResource OkColor}" />
+    <SolidColorBrush x:Key="WarnBrush" Color="{StaticResource WarnColor}" />
+    <SolidColorBrush x:Key="BadBrush" Color="{StaticResource BadColor}" />
+
+    <!-- The status colours as the site tints with them: bad/15 behind, bad/40
+         as the outline, the same for ok and warn. -->
+    <SolidColorBrush x:Key="OkSoftBrush" Color="#2634D399" />
+    <SolidColorBrush x:Key="OkEdgeBrush" Color="#6634D399" />
+    <SolidColorBrush x:Key="WarnSoftBrush" Color="#1FFBBF24" />
+    <SolidColorBrush x:Key="WarnEdgeBrush" Color="#59FBBF24" />
+    <SolidColorBrush x:Key="BadSoftBrush" Color="#26F87171" />
+    <SolidColorBrush x:Key="BadSofterBrush" Color="#40F87171" />
+    <SolidColorBrush x:Key="BadEdgeBrush" Color="#66F87171" />
+
+    <!--
+        The accent family.
+
+        Named rather than mixed inline so Design/ThemeBrushes.cs has one place
+        to write when the store's colour arrives. The soft, muted, edge and
+        ring variants stand in for the stylesheet's
+        color-mix(in oklab, accent N%, transparent), which XAML has no
+        equivalent of: they are the accent at the same alpha, which lands in
+        the same place over these dark surfaces.
+    -->
+    <SolidColorBrush x:Key="AccentBrush" Color="{StaticResource AccentColor}" />
+    <SolidColorBrush x:Key="Accent2Brush" Color="{StaticResource Accent2Color}" />
+    <SolidColorBrush x:Key="AccentStrongBrush" Color="#FF4C8CEF" />
+    <SolidColorBrush x:Key="AccentSoftBrush" Color="{StaticResource AccentColor}" Opacity="0.14" />
+    <SolidColorBrush x:Key="AccentMutedBrush" Color="{StaticResource AccentColor}" Opacity="0.3" />
+    <SolidColorBrush x:Key="AccentHoverEdgeBrush" Color="{StaticResource AccentColor}" Opacity="0.5" />
+    <SolidColorBrush x:Key="AccentEdgeBrush" Color="{StaticResource AccentColor}" Opacity="0.45" />
+    <SolidColorBrush x:Key="AccentRingBrush" Color="{StaticResource AccentColor}" Opacity="0.22" />
+
+    <!--
+        The edge hairlines.
+
+        The single most load-bearing part of the glass look. A sixteenth of
+        white along the top edge of a pane is what makes it read as lit rather
+        than as a flat rectangle; src/css/tokens.css carries two ladders
+        because that same sixteenth disappears entirely on a saturated accent
+        fill, so a fill needs a brighter one. Both are here.
+    -->
+    <Color x:Key="Edge1Color">#0FFFFFFF</Color>
+    <Color x:Key="Edge2Color">#17FFFFFF</Color>
+    <Color x:Key="Edge3Color">#24FFFFFF</Color>
+    <Color x:Key="EdgeOn1Color">#29FFFFFF</Color>
+    <Color x:Key="EdgeOn2Color">#38FFFFFF</Color>
+    <Color x:Key="EdgeOn3Color">#4DFFFFFF</Color>
+
+    <!-- The outlines: border-white/10 and /12, the two every card, chip and
+         field on the site is drawn with, and /20 for a field under the
+         pointer. -->
+    <SolidColorBrush x:Key="Outline10Brush" Color="#1AFFFFFF" />
+    <SolidColorBrush x:Key="Outline12Brush" Color="#1FFFFFFF" />
+    <SolidColorBrush x:Key="Outline20Brush" Color="#33FFFFFF" />
+
+    <!-- Geometry. One rem is sixteen pixels, as in the stylesheet. -->
+    <CornerRadius x:Key="RadiusSm">10</CornerRadius>
+    <CornerRadius x:Key="RadiusField">12</CornerRadius>
+    <CornerRadius x:Key="RadiusXl">16</CornerRadius>
+    <CornerRadius x:Key="Radius2Xl">24</CornerRadius>
+    <CornerRadius x:Key="Radius3Xl">32</CornerRadius>
+    <CornerRadius x:Key="RadiusPill">999</CornerRadius>
+
+    <Thickness x:Key="Hairline">1</Thickness>
+
+    <!--
+        Motion.
+
+        The press and hover distances of the site's buttons. App.xaml.cs sets
+        both to "no movement" when Windows is asked for fewer animations, and
+        the templates read them as ThemeResource so they pick that up.
+    -->
+    <x:Double x:Key="MotionLift">-2</x:Double>
+    <x:Double x:Key="MotionPressScale">0.96</x:Double>
+
+</ResourceDictionary>

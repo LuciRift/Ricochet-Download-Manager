@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <!--
+    Ricochet: a download that comes in at an angle, bounces once off an
+    unseen wall, and drops straight into the tray. Drawn on the LuciRift
+    console's tile: near-black ink, a lit top edge, one blue.
+  -->
+  <defs>
+    <linearGradient id="tile" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#171C2A"/>
+      <stop offset="1" stop-color="#0A0D15"/>
+    </linearGradient>
+    <linearGradient id="edge" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFFFFF" stop-opacity="0.30"/>
+      <stop offset="0.35" stop-color="#FFFFFF" stop-opacity="0.06"/>
+      <stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="512" cy="700" r="420" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#1F6FEB" stop-opacity="0.34"/>
+      <stop offset="0.45" stop-color="#1F6FEB" stop-opacity="0.12"/>
+      <stop offset="1" stop-color="#1F6FEB" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="sheen" cx="300" cy="120" r="700" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#FFFFFF" stop-opacity="0.07"/>
+      <stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/>
+    </radialGradient>
+    <!-- The trail fades in from where it came, brightest at the bounce. -->
+    <linearGradient id="trail" x1="230" y1="214" x2="512" y2="780" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#4C8CEF" stop-opacity="0.05"/>
+      <stop offset="0.28" stop-color="#5594FC" stop-opacity="0.85"/>
+      <stop offset="0.5" stop-color="#7AB0FF"/>
+      <stop offset="0.78" stop-color="#3580ED"/>
+      <stop offset="1" stop-color="#1F6FEB"/>
+    </linearGradient>
+    <linearGradient id="tray" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#F5F7FC"/>
+      <stop offset="1" stop-color="#A6ACC0"/>
+    </linearGradient>
+  </defs>
+
+  <rect x="40" y="40" width="944" height="944" rx="216" fill="url(#tile)"/>
+  <rect x="40" y="40" width="944" height="944" rx="216" fill="url(#glow)"/>
+  <rect x="40" y="40" width="944" height="944" rx="216" fill="url(#sheen)"/>
+  <rect x="42" y="42" width="940" height="940" rx="214" fill="none" stroke="url(#edge)" stroke-width="4"/>
+
+  <!-- The path: in from the top left, off the wall, down into the tray. -->
+  <path d="M 236 222 L 702 420 L 578 518 Q 512 570 512 650 L 512 742"
+        fill="none" stroke="url(#trail)" stroke-width="84" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 398 640 L 512 754 L 626 640"
+        fill="none" stroke="url(#trail)" stroke-width="84" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- The spark where it hits. -->
+  <g stroke="#CFE2FF" stroke-width="22" stroke-linecap="round" opacity="0.95">
+    <path d="M 790 356 L 834 330"/>
+    <path d="M 800 424 L 852 428"/>
+    <path d="M 768 300 L 784 254"/>
+  </g>
+  <circle cx="726" cy="410" r="20" fill="#FFFFFF" opacity="0.9"/>
+
+  <!-- The tray. -->
+  <path d="M 300 772 L 300 838 Q 300 856 318 856 L 706 856 Q 724 856 724 838 L 724 772"
+        fill="none" stroke="url(#tray)" stroke-width="44" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

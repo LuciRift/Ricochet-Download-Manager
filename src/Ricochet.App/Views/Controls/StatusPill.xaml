@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<UserControl
+    x:Class="Ricochet.App.Views.Controls.StatusPill"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:design="using:Ricochet.App.Design">
+
+    <!-- A dot and a word. The dot carries the state, the word says what it
+         is: colour alone would leave somebody who cannot tell green from red
+         with no way to read it. The dot sits in a faint ring of its own
+         colour, the site's .status-dot. -->
+    <Border
+        Padding="10,5,13,5"
+        design:Pill.Round="True"
+        Background="{StaticResource Film2Brush}"
+        BorderBrush="{StaticResource Outline10Brush}"
+        BorderThickness="1">
+        <StackPanel Orientation="Horizontal" Spacing="8" VerticalAlignment="Center">
+            <Grid Width="14" Height="14" VerticalAlignment="Center">
+                <Ellipse x:Name="Ring" Width="14" Height="14" Opacity="0.22" Fill="{StaticResource Fg3Brush}" />
+                <Ellipse x:Name="Dot" Width="7" Height="7" Fill="{StaticResource Fg3Brush}" />
+            </Grid>
+            <TextBlock
+                x:Name="Caption"
+                FontFamily="{StaticResource BodyFont}"
+                FontSize="12"
+                FontWeight="Medium"
+                Foreground="{StaticResource Fg2Brush}"
+                TextWrapping="NoWrap"
+                VerticalAlignment="Center" />
+        </StackPanel>
+    </Border>
+</UserControl>

@@ -1,0 +1,296 @@
+<?xml version="1.0" encoding="utf-8"?>
+<UserControl
+    x:Class="Ricochet.App.Views.SettingsPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:design="using:Ricochet.App.Design"
+    xmlns:controls="using:Ricochet.App.Views.Controls">
+
+    <UserControl.Resources>
+        <design:ShowWhen x:Key="Show" />
+        <design:ShowWhenText x:Key="ShowText" />
+    </UserControl.Resources>
+
+    <ScrollViewer Padding="8,2,12,12" VerticalScrollBarVisibility="Auto" HorizontalScrollMode="Disabled">
+        <StackPanel Spacing="14" MaxWidth="880" HorizontalAlignment="Stretch">
+
+            <StackPanel Spacing="2">
+                <TextBlock Style="{StaticResource EyebrowText}" Text="RICOCHET" />
+                <TextBlock Style="{StaticResource PageTitleText}" Text="Settings" />
+                <TextBlock Style="{StaticResource MutedText}" Text="Saved as you change them. Nothing here needs a restart." />
+            </StackPanel>
+
+            <!-- Where files go, and how the window behaves. -->
+            <controls:GlassPanel Style="{StaticResource SheetPanel}">
+                <StackPanel Spacing="20">
+                    <StackPanel Spacing="6">
+                        <TextBlock Style="{StaticResource RuleText}" Text="GENERAL" />
+                        <TextBlock Style="{StaticResource SectionTitleText}" Text="Files and the window" />
+                    </StackPanel>
+
+                    <controls:GlassPanel Style="{StaticResource InsetPanel}">
+                        <StackPanel>
+                            <TextBlock Style="{StaticResource FieldLabel}" Text="DOWNLOAD FOLDER" />
+                            <Grid ColumnSpacing="8">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="Auto" />
+                                    <ColumnDefinition Width="Auto" />
+                                </Grid.ColumnDefinitions>
+                                <Border Style="{StaticResource MonoChip}" Padding="12,9,12,10" HorizontalAlignment="Stretch">
+                                    <TextBlock Style="{StaticResource MonoText}" FontSize="11.5" TextTrimming="CharacterEllipsis" IsTextSelectionEnabled="True" Text="{x:Bind Shell.SettingsPage.DownloadFolder, Mode=OneWay}" />
+                                </Border>
+                                <controls:PillButton Grid.Column="1" Style="{StaticResource GhostButtonSmall}" Click="OnChangeFolder" Content="Change…" />
+                                <controls:PillButton Grid.Column="2" Style="{StaticResource GhostButtonSmall}" Command="{x:Bind Shell.SettingsPage.OpenDownloads}" Content="Open" />
+                            </Grid>
+                        </StackPanel>
+                    </controls:GlassPanel>
+
+                    <Grid ColumnSpacing="12" RowSpacing="12">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="Auto" />
+                        </Grid.RowDefinitions>
+                        <controls:GlassPanel Grid.Row="0" Grid.Column="0" Style="{StaticResource InsetPanel}">
+                            <ToggleSwitch Header="Sort into folders by type" OnContent="Video, Music, Archives…" OffContent="Everything in one folder" IsOn="{x:Bind Shell.SettingsPage.SortIntoCategories, Mode=TwoWay}" />
+                        </controls:GlassPanel>
+                        <controls:GlassPanel Grid.Row="0" Grid.Column="1" Style="{StaticResource InsetPanel}">
+                            <ToggleSwitch Header="Closing the window" OnContent="Keeps running in the tray" OffContent="Quits Ricochet" IsOn="{x:Bind Shell.SettingsPage.CloseToTray, Mode=TwoWay}" />
+                        </controls:GlassPanel>
+                        <controls:GlassPanel Grid.Row="1" Grid.Column="0" Style="{StaticResource InsetPanel}">
+                            <ToggleSwitch Header="Start with Windows" OnContent="In the tray, out of the way" OffContent="Only when opened" IsOn="{x:Bind Shell.SettingsPage.StartWithWindows, Mode=TwoWay}" />
+                        </controls:GlassPanel>
+                        <controls:GlassPanel Grid.Row="1" Grid.Column="1" Style="{StaticResource InsetPanel}">
+                            <ToggleSwitch Header="Notifications" OnContent="When a download finishes or fails" OffContent="Silent" IsOn="{x:Bind Shell.SettingsPage.Notifications, Mode=TwoWay}" />
+                        </controls:GlassPanel>
+                    </Grid>
+                </StackPanel>
+            </controls:GlassPanel>
+
+            <!-- How downloads connect. -->
+            <controls:GlassPanel Style="{StaticResource SheetPanel}">
+                <StackPanel Spacing="20">
+                    <StackPanel Spacing="6">
+                        <TextBlock Style="{StaticResource RuleText}" Text="CONNECTIONS" />
+                        <TextBlock Style="{StaticResource SectionTitleText}" Text="How files are fetched" />
+                        <TextBlock Style="{StaticResource BodyText}" TextWrapping="Wrap" Text="A file from a server that allows it is split across several connections, and a connection that finishes early takes over half of the slowest one's work." />
+                    </StackPanel>
+                    <Grid ColumnSpacing="12" RowSpacing="12">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="Auto" />
+                        </Grid.RowDefinitions>
+                        <controls:GlassPanel Grid.Row="0" Grid.Column="0" Style="{StaticResource InsetPanel}">
+                            <StackPanel>
+                                <Grid>
+                                    <TextBlock Style="{StaticResource FieldLabel}" Text="CONNECTIONS PER FILE" />
+                                    <TextBlock HorizontalAlignment="Right" Style="{StaticResource MonoText}" Foreground="{StaticResource FgBrush}" Text="{x:Bind Shell.SettingsPage.ConnectionsPerFile, Mode=OneWay}" />
+                                </Grid>
+                                <Slider Minimum="1" Maximum="32" StepFrequency="1" SnapsTo="StepValues" AutomationProperties.Name="Connections per file" Value="{x:Bind Shell.SettingsPage.ConnectionsPerFile, Mode=TwoWay}" />
+                            </StackPanel>
+                        </controls:GlassPanel>
+                        <controls:GlassPanel Grid.Row="0" Grid.Column="1" Style="{StaticResource InsetPanel}">
+                            <StackPanel>
+                                <Grid>
+                                    <TextBlock Style="{StaticResource FieldLabel}" Text="RETRIES BEFORE GIVING UP" />
+                                    <TextBlock HorizontalAlignment="Right" Style="{StaticResource MonoText}" Foreground="{StaticResource FgBrush}" Text="{x:Bind Shell.SettingsPage.Retries, Mode=OneWay}" />
+                                </Grid>
+                                <Slider Minimum="0" Maximum="20" StepFrequency="1" SnapsTo="StepValues" AutomationProperties.Name="Retries" Value="{x:Bind Shell.SettingsPage.Retries, Mode=TwoWay}" />
+                            </StackPanel>
+                        </controls:GlassPanel>
+                        <controls:GlassPanel Grid.Row="1" Grid.Column="0" Style="{StaticResource InsetPanel}">
+                            <StackPanel>
+                                <TextBlock Style="{StaticResource FieldLabel}" Text="PROXY" />
+                                <TextBox Style="{StaticResource MonoFieldBox}" PlaceholderText="http://host:port (empty for none)" AutomationProperties.Name="Proxy" Text="{x:Bind Shell.SettingsPage.Proxy, Mode=TwoWay}" />
+                            </StackPanel>
+                        </controls:GlassPanel>
+                        <controls:GlassPanel Grid.Row="1" Grid.Column="1" Style="{StaticResource InsetPanel}">
+                            <StackPanel>
+                                <TextBlock Style="{StaticResource FieldLabel}" Text="USER AGENT" />
+                                <TextBox Style="{StaticResource MonoFieldBox}" AutomationProperties.Name="User agent" Text="{x:Bind Shell.SettingsPage.UserAgent, Mode=TwoWay}" />
+                            </StackPanel>
+                        </controls:GlassPanel>
+                    </Grid>
+                </StackPanel>
+            </controls:GlassPanel>
+
+            <!-- Ways in. -->
+            <controls:GlassPanel Style="{StaticResource SheetPanel}">
+                <StackPanel Spacing="20">
+                    <StackPanel Spacing="6">
+                        <TextBlock Style="{StaticResource RuleText}" Text="INTEGRATIONS" />
+                        <TextBlock Style="{StaticResource SectionTitleText}" Text="Getting links in" />
+                        <TextBlock Style="{StaticResource BodyText}" TextWrapping="Wrap" Text="Ricochet always opens ricochet:// links, so a web page or a script can hand it a download. Anything also works from the command line: Ricochet.exe followed by a link." />
+                    </StackPanel>
+                    <Grid ColumnSpacing="12">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+                        <controls:GlassPanel Grid.Column="0" Style="{StaticResource InsetPanel}">
+                            <ToggleSwitch Header="Watch the clipboard" OnContent="Offer copied download links" OffContent="Off" IsOn="{x:Bind Shell.SettingsPage.WatchClipboard, Mode=TwoWay}" />
+                        </controls:GlassPanel>
+                        <controls:GlassPanel Grid.Column="1" Style="{StaticResource InsetPanel}">
+                            <ToggleSwitch Header="Open magnet links" OnContent="Ricochet handles magnet:" OffContent="Left to other apps" IsOn="{x:Bind Shell.SettingsPage.HandleMagnetLinks, Mode=TwoWay}" />
+                        </controls:GlassPanel>
+                    </Grid>
+                    <Border Style="{StaticResource MonoChip}" HorizontalAlignment="Left" Padding="12,6,12,7">
+                        <TextBlock Style="{StaticResource MonoText}" FontSize="11.5" IsTextSelectionEnabled="True" Text="ricochet://add?url=https%3A%2F%2Fexample.com%2Ffile.zip" />
+                    </Border>
+                </StackPanel>
+            </controls:GlassPanel>
+
+            <!-- yt-dlp and ffmpeg. -->
+            <controls:GlassPanel Style="{StaticResource SheetPanel}">
+                <StackPanel Spacing="20">
+                    <Grid ColumnSpacing="12">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+                        <StackPanel Spacing="6">
+                            <TextBlock Style="{StaticResource RuleText}" Text="VIDEO TOOLS" />
+                            <TextBlock Style="{StaticResource SectionTitleText}" Text="yt-dlp and ffmpeg" />
+                            <TextBlock Style="{StaticResource BodyText}" TextWrapping="Wrap" Text="Fetched from their official GitHub releases and checked against the published checksums. Sites change often, so update yt-dlp when a video stops working." />
+                        </StackPanel>
+                        <controls:PillButton Grid.Column="1" VerticalAlignment="Top" Style="{StaticResource SecondaryButton}" Command="{x:Bind Shell.SettingsPage.UpdateTools}" Content="{x:Bind Shell.SettingsPage.ToolButton, Mode=OneWay}" />
+                    </Grid>
+                    <Grid ColumnSpacing="12">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+                        <controls:GlassPanel Grid.Column="0" Style="{StaticResource InsetPanel}">
+                            <StackPanel Spacing="4">
+                                <TextBlock Style="{StaticResource FieldLabel}" Margin="0,0,0,4" Text="YT-DLP" />
+                                <TextBlock Style="{StaticResource MonoText}" Foreground="{StaticResource FgBrush}" Text="{x:Bind Shell.SettingsPage.YtDlpVersion, Mode=OneWay}" />
+                            </StackPanel>
+                        </controls:GlassPanel>
+                        <controls:GlassPanel Grid.Column="1" Style="{StaticResource InsetPanel}">
+                            <StackPanel Spacing="4">
+                                <TextBlock Style="{StaticResource FieldLabel}" Margin="0,0,0,4" Text="FFMPEG" />
+                                <TextBlock Style="{StaticResource MonoText}" Foreground="{StaticResource FgBrush}" TextTrimming="CharacterEllipsis" Text="{x:Bind Shell.SettingsPage.FfmpegVersion, Mode=OneWay}" />
+                            </StackPanel>
+                        </controls:GlassPanel>
+                    </Grid>
+                    <TextBlock Style="{StaticResource HintText}" Text="{x:Bind Shell.SettingsPage.ToolStatus, Mode=OneWay}" Visibility="{x:Bind Shell.SettingsPage.ToolStatus, Mode=OneWay, Converter={StaticResource ShowText}}" />
+                </StackPanel>
+            </controls:GlassPanel>
+
+            <!-- Torrents. -->
+            <controls:GlassPanel Style="{StaticResource SheetPanel}">
+                <StackPanel Spacing="20">
+                    <StackPanel Spacing="6">
+                        <TextBlock Style="{StaticResource RuleText}" Text="TORRENTS" />
+                        <TextBlock Style="{StaticResource SectionTitleText}" Text="Peers and sharing" />
+                        <TextBlock Style="{StaticResource BodyText}" TextWrapping="Wrap" Text="Changes here apply the next time Ricochet starts its torrent engine, which is on the first torrent after a restart." />
+                    </StackPanel>
+                    <Grid ColumnSpacing="12" RowSpacing="12">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="Auto" />
+                        </Grid.RowDefinitions>
+                        <controls:GlassPanel Grid.Row="0" Grid.Column="0" Style="{StaticResource InsetPanel}">
+                            <StackPanel>
+                                <TextBlock Style="{StaticResource FieldLabel}" Text="LISTENING PORT (0 FOR RANDOM)" />
+                                <NumberBox Minimum="0" Maximum="65535" SpinButtonPlacementMode="Compact" AutomationProperties.Name="Listening port" Value="{x:Bind Shell.SettingsPage.TorrentPort, Mode=TwoWay}" />
+                            </StackPanel>
+                        </controls:GlassPanel>
+                        <controls:GlassPanel Grid.Row="0" Grid.Column="1" Style="{StaticResource InsetPanel}">
+                            <StackPanel>
+                                <TextBlock Style="{StaticResource FieldLabel}" Text="STOP SEEDING AT RATIO (0 FOR NEVER SEED)" />
+                                <NumberBox Minimum="0" Maximum="50" SmallChange="0.1" LargeChange="0.5" SpinButtonPlacementMode="Compact" AutomationProperties.Name="Stop seeding at ratio" Value="{x:Bind Shell.SettingsPage.SeedRatio, Mode=TwoWay}" />
+                            </StackPanel>
+                        </controls:GlassPanel>
+                        <controls:GlassPanel Grid.Row="1" Grid.Column="0" Style="{StaticResource InsetPanel}">
+                            <ToggleSwitch Header="DHT" OnContent="Find peers without trackers" OffContent="Trackers only" IsOn="{x:Bind Shell.SettingsPage.Dht, Mode=TwoWay}" />
+                        </controls:GlassPanel>
+                        <controls:GlassPanel Grid.Row="1" Grid.Column="1" Style="{StaticResource InsetPanel}">
+                            <ToggleSwitch Header="Port forwarding" OnContent="Ask the router (UPnP)" OffContent="Off" IsOn="{x:Bind Shell.SettingsPage.PortForwarding, Mode=TwoWay}" />
+                        </controls:GlassPanel>
+                    </Grid>
+                </StackPanel>
+            </controls:GlassPanel>
+
+            <!-- Updates and about. -->
+            <controls:GlassPanel Style="{StaticResource SheetPanel}">
+                <StackPanel Spacing="20">
+                    <StackPanel Spacing="6">
+                        <TextBlock Style="{StaticResource RuleText}" Text="ABOUT" />
+                        <TextBlock Style="{StaticResource SectionTitleText}" Text="Ricochet" />
+                        <TextBlock Style="{StaticResource BodyText}" TextWrapping="Wrap" Text="Open source under the MIT licence. Built on the Windows App SDK, MonoTorrent, FluentFTP and SSH.NET; video through yt-dlp and ffmpeg." />
+                    </StackPanel>
+                    <Grid ColumnSpacing="12">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+                        <controls:GlassPanel Grid.Column="0" Style="{StaticResource InsetPanel}">
+                            <StackPanel Spacing="8">
+                                <TextBlock Style="{StaticResource FieldLabel}" Margin="0" Text="VERSION" />
+                                <TextBlock Style="{StaticResource MonoText}" Foreground="{StaticResource FgBrush}" Text="{x:Bind Shell.SettingsPage.Version}" />
+                                <TextBlock Style="{StaticResource HintText}" TextWrapping="Wrap" Text="{x:Bind Shell.SettingsPage.UpdateHint}" />
+                                <TextBlock Style="{StaticResource BodyText}" Foreground="{StaticResource FgBrush}" Text="{x:Bind Shell.SettingsPage.UpdateStatus, Mode=OneWay}" Visibility="{x:Bind Shell.SettingsPage.UpdateStatus, Mode=OneWay, Converter={StaticResource ShowText}}" />
+                                <StackPanel Orientation="Horizontal" Spacing="8">
+                                    <controls:PillButton Style="{StaticResource SecondaryButtonSmall}" Command="{x:Bind Shell.SettingsPage.CheckUpdates}" Content="Check now" />
+                                    <controls:PillButton Style="{StaticResource SecondaryButtonSmall}" Command="{x:Bind Shell.SettingsPage.InstallUpdate}" Content="Install and restart" Visibility="{x:Bind Shell.SettingsPage.HasNewVersion, Mode=OneWay, Converter={StaticResource Show}}" />
+                                </StackPanel>
+                                <ToggleSwitch Header="Check at start" OnContent="On" OffContent="Off" IsOn="{x:Bind Shell.SettingsPage.CheckForUpdates, Mode=TwoWay}" />
+                            </StackPanel>
+                        </controls:GlassPanel>
+                        <controls:GlassPanel Grid.Column="1" Style="{StaticResource InsetPanel}">
+                            <StackPanel Spacing="8">
+                                <TextBlock Style="{StaticResource FieldLabel}" Margin="0" Text="PROJECT" />
+                                <controls:PillButton HorizontalAlignment="Left" Style="{StaticResource GhostButtonSmall}" Command="{x:Bind Shell.SettingsPage.OpenRepository}">
+                                    <StackPanel Orientation="Horizontal" Spacing="7">
+                                        <FontIcon Glyph="&#xE8A7;" FontSize="11" />
+                                        <TextBlock Text="Source on GitHub" />
+                                    </StackPanel>
+                                </controls:PillButton>
+                                <controls:PillButton HorizontalAlignment="Left" Style="{StaticResource GhostButtonSmall}" Command="{x:Bind Shell.SettingsPage.OpenLicence}" Content="MIT licence" />
+                                <TextBlock Style="{StaticResource FieldLabel}" Margin="0,8,0,0" Text="RICOCHET'S OWN FILES" />
+                                <controls:PillButton HorizontalAlignment="Left" Style="{StaticResource GhostButtonSmall}" Command="{x:Bind Shell.SettingsPage.OpenDataFolder}">
+                                    <TextBlock Style="{StaticResource MonoText}" FontSize="11" Text="{x:Bind Shell.SettingsPage.DataFolder}" />
+                                </controls:PillButton>
+                            </StackPanel>
+                        </controls:GlassPanel>
+                    </Grid>
+                </StackPanel>
+            </controls:GlassPanel>
+
+            <!-- What happened. -->
+            <controls:GlassPanel Style="{StaticResource SheetPanel}">
+                <StackPanel Spacing="16">
+                    <StackPanel Spacing="6">
+                        <TextBlock Style="{StaticResource RuleText}" Text="DIAGNOSTICS" />
+                        <TextBlock Style="{StaticResource SectionTitleText}" Text="Recent activity" />
+                    </StackPanel>
+                    <controls:GlassPanel Style="{StaticResource InsetPanel}" Padding="14,12,14,12">
+                        <ScrollViewer MaxHeight="240" VerticalScrollBarVisibility="Auto">
+                            <ItemsControl ItemsSource="{x:Bind Shell.SettingsPage.Diagnostics}">
+                                <ItemsControl.ItemTemplate>
+                                    <DataTemplate x:DataType="x:String">
+                                        <TextBlock Style="{StaticResource MonoText}" FontSize="11" TextWrapping="Wrap" IsTextSelectionEnabled="True" Text="{x:Bind}" />
+                                    </DataTemplate>
+                                </ItemsControl.ItemTemplate>
+                            </ItemsControl>
+                        </ScrollViewer>
+                    </controls:GlassPanel>
+                    <TextBlock Style="{StaticResource HintText}" Text="Also written to the logs folder inside Ricochet's own files, a week at a time." />
+                </StackPanel>
+            </controls:GlassPanel>
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

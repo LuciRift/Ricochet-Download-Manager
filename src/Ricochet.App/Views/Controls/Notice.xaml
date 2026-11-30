@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    A line the person needs to read: a setting that explains an empty list,
+    or what just went wrong. Tinted in the status colour the way the site's
+    alerts are (the colour at 15 per cent behind, 40 around), with a glyph in
+    a round tile so the kind can be told apart without the colour.
+-->
+<UserControl
+    x:Class="Ricochet.App.Views.Controls.Notice"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:design="using:Ricochet.App.Design"
+    IsTabStop="False">
+
+    <Border
+        x:Name="Frame"
+        Padding="12,10,16,10"
+        CornerRadius="{StaticResource RadiusXl}"
+        BorderThickness="1">
+        <Grid ColumnSpacing="12">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto" />
+                <ColumnDefinition Width="*" />
+            </Grid.ColumnDefinitions>
+            <Border
+                x:Name="Tile"
+                Width="28"
+                Height="28"
+                VerticalAlignment="Top"
+                design:Pill.Round="True">
+                <FontIcon x:Name="Icon" FontSize="13" />
+            </Border>
+            <TextBlock
+                x:Name="Words"
+                Grid.Column="1"
+                VerticalAlignment="Center"
+                Style="{StaticResource BodyText}"
+                Foreground="{StaticResource FgBrush}"
+                IsTextSelectionEnabled="True" />
+        </Grid>
+    </Border>
+</UserControl>

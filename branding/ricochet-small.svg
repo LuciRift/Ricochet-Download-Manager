@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <!-- 16 to 32 pixels: the tile, the bounce and the arrow, heavier, and
+       nothing that would turn to mush. -->
+  <defs>
+    <linearGradient id="tile" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1A2030"/>
+      <stop offset="1" stop-color="#0A0D15"/>
+    </linearGradient>
+    <linearGradient id="mark" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#7AB0FF"/>
+      <stop offset="1" stop-color="#2A78F0"/>
+    </linearGradient>
+  </defs>
+  <rect x="0" y="0" width="1024" height="1024" rx="230" fill="url(#tile)"/>
+  <path d="M 200 200 L 760 400 L 600 530 Q 512 600 512 690 L 512 790"
+        fill="none" stroke="url(#mark)" stroke-width="150" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 330 640 L 512 822 L 694 640"
+        fill="none" stroke="url(#mark)" stroke-width="150" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

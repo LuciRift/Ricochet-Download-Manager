@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<UserControl
+    x:Class="Ricochet.App.Views.Controls.RailLabel"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:design="using:Ricochet.App.Design">
+
+    <Grid ColumnSpacing="12">
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="18" />
+            <ColumnDefinition Width="*" />
+            <ColumnDefinition Width="Auto" />
+        </Grid.ColumnDefinitions>
+
+        <FontIcon
+            x:Name="Icon"
+            Grid.Column="0"
+            FontSize="15"
+            VerticalAlignment="Center" />
+
+        <TextBlock
+            x:Name="Caption"
+            Grid.Column="1"
+            VerticalAlignment="Center"
+            FontFamily="{StaticResource BodyFont}"
+            FontSize="13.5"
+            FontWeight="Medium"
+            TextWrapping="NoWrap"
+            TextTrimming="CharacterEllipsis" />
+
+        <!-- What is waiting here, so a count can be read from another page.
+             The site's badge-accent: the accent into its companion. -->
+        <Border
+            x:Name="Badge"
+            Grid.Column="2"
+            MinWidth="22"
+            Height="20"
+            Padding="7,0,7,0"
+            design:Pill.Round="True"
+            VerticalAlignment="Center"
+            Background="{StaticResource BadgeFillBrush}"
+            BorderBrush="{StaticResource EdgeOnBrush}"
+            BorderThickness="1"
+            Visibility="Collapsed">
+            <TextBlock
+                x:Name="BadgeText"
+                FontFamily="{StaticResource MonoFont}"
+                FontSize="11"
+                FontWeight="SemiBold"
+                HorizontalAlignment="Center"
+                VerticalAlignment="Center"
+                Foreground="{StaticResource WhiteBrush}" />
+        </Border>
+    </Grid>
+</UserControl>

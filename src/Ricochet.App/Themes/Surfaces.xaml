@@ -1,0 +1,235 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    The surfaces and the light on them, from src/css/surfaces.css and
+    src/css/controls.css.
+
+    Four panes, and no more, so the console cannot drift into a styling
+    system of its own:
+
+      Glass   the ordinary pane, the site's .card: panel at 62 per cent, a
+              faint 160 degree sheen, a white/10 outline and a lit top edge.
+      Sheet   the larger working surface a section is built on. The same
+              pane at the room radius, with more room inside.
+      Strong  laid over content, opaque, like glass-strong.
+      Inset   a pane nested inside another: no outline and no edge, because
+              two lit edges a few pixels apart read as a seam.
+
+    Every gradient here that carries the accent is repainted at runtime by
+    Design/ThemeBrushes.cs. The stops written below are what the stylesheet's
+    default #1f6feb produces, so nothing is unpainted before that runs.
+-->
+<ResourceDictionary
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:controls="using:Ricochet.App.Views.Controls">
+
+    <!--
+        The lit edges.
+
+        Bright at the very top, gone by a third of the way down. Painted onto
+        a one pixel border so the highlight follows the corner radius; see
+        Views/Controls/GlassPanel.cs for why that is a border and not a line.
+    -->
+    <LinearGradientBrush x:Key="Edge1Brush" StartPoint="0,0" EndPoint="0,1">
+        <GradientStop Color="{StaticResource Edge1Color}" Offset="0" />
+        <GradientStop Color="#00FFFFFF" Offset="0.32" />
+    </LinearGradientBrush>
+
+    <LinearGradientBrush x:Key="Edge2Brush" StartPoint="0,0" EndPoint="0,1">
+        <GradientStop Color="{StaticResource Edge2Color}" Offset="0" />
+        <GradientStop Color="#00FFFFFF" Offset="0.34" />
+    </LinearGradientBrush>
+
+    <LinearGradientBrush x:Key="Edge3Brush" StartPoint="0,0" EndPoint="0,1">
+        <GradientStop Color="{StaticResource Edge3Color}" Offset="0" />
+        <GradientStop Color="#00FFFFFF" Offset="0.4" />
+    </LinearGradientBrush>
+
+    <!-- The brighter ladder, for an accent fill, where a sixteenth of white
+         disappears completely. -->
+    <LinearGradientBrush x:Key="EdgeOnBrush" StartPoint="0,0" EndPoint="0,1">
+        <GradientStop Color="{StaticResource EdgeOn3Color}" Offset="0" />
+        <GradientStop Color="#00FFFFFF" Offset="0.55" />
+    </LinearGradientBrush>
+
+    <!-- The .card sheen: linear-gradient(160deg, white 4.3%, white 1.2% 45%,
+         transparent). Barely there, and the reason a card reads as a sheet of
+         glass rather than a tinted rectangle. -->
+    <LinearGradientBrush x:Key="CardSheenBrush" StartPoint="0.33,0" EndPoint="0.67,1">
+        <GradientStop Color="#0BFFFFFF" Offset="0" />
+        <GradientStop Color="#03FFFFFF" Offset="0.45" />
+        <GradientStop Color="#00FFFFFF" Offset="1" />
+    </LinearGradientBrush>
+
+    <!-- The pane fills: the panel colour at 62 per cent, which is the site's
+         panel fill token, and Ink 2 at 96 for anything laid over content. -->
+    <SolidColorBrush x:Key="CardFillBrush" Color="#9E0E111A" />
+    <SolidColorBrush x:Key="StrongFillBrush" Color="#F5080A12" />
+
+    <!--
+        The primary fill.
+
+        btn-primary's linear-gradient(120deg, accent-strong, accent 38%,
+        companion 78%, accent-deep). The site draws it wider than the button
+        and slides it across on hover so the light seems to move; XAML cannot
+        move a gradient's origin, so the hover brush is that same gradient
+        seen from its other end and the template fades between the two.
+    -->
+    <LinearGradientBrush x:Key="PrimaryFillBrush" StartPoint="0,0.21" EndPoint="1,0.79">
+        <GradientStop Color="#FF4C8CEF" Offset="0" />
+        <GradientStop Color="#FF1F6FEB" Offset="0.38" />
+        <GradientStop Color="#FF5594FC" Offset="0.78" />
+        <GradientStop Color="#FF174FA8" Offset="1" />
+    </LinearGradientBrush>
+
+    <LinearGradientBrush x:Key="PrimaryFillHoverBrush" StartPoint="0,0.21" EndPoint="1,0.79">
+        <GradientStop Color="#FF1F6FEB" Offset="0" />
+        <GradientStop Color="#FF5594FC" Offset="0.5" />
+        <GradientStop Color="#FF174FA8" Offset="1" />
+    </LinearGradientBrush>
+
+    <!-- A reply bubble: the accent, a touch brighter at the top left. -->
+    <LinearGradientBrush x:Key="BubbleFillBrush" StartPoint="0,0" EndPoint="1,1">
+        <GradientStop Color="#FF3580ED" Offset="0" />
+        <GradientStop Color="#FF1F6FEB" Offset="0.55" />
+        <GradientStop Color="#FF1A5DC5" Offset="1" />
+    </LinearGradientBrush>
+
+    <!-- The glow under a primary button, 0 10px 30px -10px accent/70: a soft
+         pool of the accent below it rather than a shadow around it. -->
+    <RadialGradientBrush x:Key="AccentGlowBrush" Center="0.5,0.5" RadiusX="0.5" RadiusY="0.5">
+        <GradientStop Color="#8C1F6FEB" Offset="0" />
+        <GradientStop Color="#4D1F6FEB" Offset="0.4" />
+        <GradientStop Color="#141F6FEB" Offset="0.75" />
+        <GradientStop Color="#001F6FEB" Offset="1" />
+    </RadialGradientBrush>
+
+    <!-- A chip that is on: accent 34 per cent into the companion at 22. -->
+    <LinearGradientBrush x:Key="ChipOnBrush" StartPoint="0,0.21" EndPoint="1,0.79">
+        <GradientStop Color="#571F6FEB" Offset="0" />
+        <GradientStop Color="#38619FFF" Offset="1" />
+    </LinearGradientBrush>
+
+    <!-- badge-accent: the accent into its companion, for counts. -->
+    <LinearGradientBrush x:Key="BadgeFillBrush" StartPoint="0,0.21" EndPoint="1,0.79">
+        <GradientStop Color="#FF1F6FEB" Offset="0" />
+        <GradientStop Color="#FF619FFF" Offset="1" />
+    </LinearGradientBrush>
+
+    <!--
+        The aurora.
+
+        src/css/base.css lays radial washes over the page, accent from the top
+        left at 32 per cent and the companion from the top right at 20, and
+        that light is most of what makes the site look like itself rather
+        than a dark rectangle.
+
+        Two ellipses with a radial brush, not a blur: the brush fades to
+        transparent on its own, so this costs no composition pass and cannot
+        slow a window down that is also holding an event stream open. Six
+        stops on a curve rather than three evenly spaced, because three
+        showed as visible rings.
+    -->
+    <RadialGradientBrush x:Key="AuroraAccentBrush" Center="0.5,0.5" RadiusX="0.5" RadiusY="0.5">
+        <GradientStop Color="#521F6FEB" Offset="0" />
+        <GradientStop Color="#441F6FEB" Offset="0.18" />
+        <GradientStop Color="#301F6FEB" Offset="0.35" />
+        <GradientStop Color="#1D1F6FEB" Offset="0.53" />
+        <GradientStop Color="#0E1F6FEB" Offset="0.72" />
+        <GradientStop Color="#041F6FEB" Offset="0.88" />
+        <GradientStop Color="#001F6FEB" Offset="1" />
+    </RadialGradientBrush>
+
+    <RadialGradientBrush x:Key="AuroraCompanionBrush" Center="0.5,0.5" RadiusX="0.5" RadiusY="0.5">
+        <GradientStop Color="#33619FFF" Offset="0" />
+        <GradientStop Color="#2A619FFF" Offset="0.18" />
+        <GradientStop Color="#1D619FFF" Offset="0.35" />
+        <GradientStop Color="#11619FFF" Offset="0.53" />
+        <GradientStop Color="#08619FFF" Offset="0.72" />
+        <GradientStop Color="#02619FFF" Offset="0.88" />
+        <GradientStop Color="#00619FFF" Offset="1" />
+    </RadialGradientBrush>
+
+    <!-- The white wash in the top left corner, white at 5 per cent. -->
+    <RadialGradientBrush x:Key="AuroraWhiteBrush" Center="0.5,0.5" RadiusX="0.5" RadiusY="0.5">
+        <GradientStop Color="#0DFFFFFF" Offset="0" />
+        <GradientStop Color="#06FFFFFF" Offset="0.45" />
+        <GradientStop Color="#00FFFFFF" Offset="1" />
+    </RadialGradientBrush>
+
+    <Style x:Key="GlassPanelBase" TargetType="controls:GlassPanel">
+        <Setter Property="Background" Value="{StaticResource CardFillBrush}" />
+        <Setter Property="BorderBrush" Value="{StaticResource Outline10Brush}" />
+        <Setter Property="BorderThickness" Value="1" />
+        <Setter Property="CornerRadius" Value="{StaticResource Radius2Xl}" />
+        <Setter Property="EdgeBrush" Value="{StaticResource Edge2Brush}" />
+        <Setter Property="SheenBrush" Value="{StaticResource CardSheenBrush}" />
+        <Setter Property="Padding" Value="20" />
+        <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+        <Setter Property="VerticalContentAlignment" Value="Stretch" />
+        <Setter Property="IsTabStop" Value="False" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="controls:GlassPanel">
+                    <Border
+                        Background="{TemplateBinding Background}"
+                        BorderBrush="{TemplateBinding BorderBrush}"
+                        BorderThickness="{TemplateBinding BorderThickness}"
+                        CornerRadius="{TemplateBinding CornerRadius}">
+                        <Grid>
+                            <!-- The sheen, under the content. -->
+                            <Border
+                                Background="{TemplateBinding SheenBrush}"
+                                CornerRadius="{TemplateBinding CornerRadius}"
+                                IsHitTestVisible="False" />
+                            <ContentPresenter
+                                Padding="{TemplateBinding Padding}"
+                                Content="{TemplateBinding Content}"
+                                ContentTemplate="{TemplateBinding ContentTemplate}"
+                                HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
+                                VerticalAlignment="{TemplateBinding VerticalContentAlignment}" />
+                            <!-- The light, over the content, so it reads as a
+                                 property of the pane rather than of what is
+                                 in it. One pixel, so it cannot obscure
+                                 anything. -->
+                            <Border
+                                BorderBrush="{TemplateBinding EdgeBrush}"
+                                BorderThickness="1"
+                                CornerRadius="{TemplateBinding CornerRadius}"
+                                IsHitTestVisible="False" />
+                        </Grid>
+                    </Border>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <!-- The implicit style, so a GlassPanel written with no Style is
+         already glass. -->
+    <Style TargetType="controls:GlassPanel" BasedOn="{StaticResource GlassPanelBase}" />
+
+    <!-- The working surface a section sits on: the room radius and room to
+         breathe. -->
+    <Style x:Key="SheetPanel" TargetType="controls:GlassPanel" BasedOn="{StaticResource GlassPanelBase}">
+        <Setter Property="CornerRadius" Value="{StaticResource Radius3Xl}" />
+        <Setter Property="Padding" Value="28" />
+    </Style>
+
+    <!-- Laid over content. Opaque on purpose: the website makes glass-strong
+         opaque so bright product art cannot ghost through text, and the same
+         holds for the sidebar over the aurora. -->
+    <Style x:Key="StrongPanel" TargetType="controls:GlassPanel" BasedOn="{StaticResource GlassPanelBase}">
+        <Setter Property="Background" Value="{StaticResource StrongFillBrush}" />
+    </Style>
+
+    <!-- A pane nested inside another. -->
+    <Style x:Key="InsetPanel" TargetType="controls:GlassPanel" BasedOn="{StaticResource GlassPanelBase}">
+        <Setter Property="Background" Value="{StaticResource Film1Brush}" />
+        <Setter Property="BorderBrush" Value="{StaticResource LineSoftBrush}" />
+        <Setter Property="CornerRadius" Value="{StaticResource RadiusXl}" />
+        <Setter Property="EdgeBrush" Value="{StaticResource Edge1Brush}" />
+        <Setter Property="SheenBrush" Value="{x:Null}" />
+        <Setter Property="Padding" Value="16" />
+    </Style>
+
+</ResourceDictionary>

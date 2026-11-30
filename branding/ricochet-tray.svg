@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <!-- Notification area: the mark alone, in white, on nothing. -->
+  <path d="M 170 150 L 790 380 L 610 520 Q 512 596 512 690 L 512 800"
+        fill="none" stroke="#FFFFFF" stroke-width="140" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 320 650 L 512 842 L 704 650"
+        fill="none" stroke="#FFFFFF" stroke-width="140" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

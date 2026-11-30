@@ -1,0 +1,10 @@
+bin/
+obj/
+publish/
+artifacts/
+.vs/
+*.user
+*.suo
+TestResults/
+.DS_Store
+Thumbs.db

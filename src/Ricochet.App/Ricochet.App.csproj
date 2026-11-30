@@ -1,0 +1,59 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!--
+    Unpackaged, like the LuciRift support console it is modelled on: a plain
+    .exe against the Windows App Runtime, installed by Velopack, with no MSIX
+    to sign. Notifications, the tray and protocol links all work unpackaged.
+  -->
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows10.0.26100.0</TargetFramework>
+    <TargetPlatformMinVersion>10.0.19041.0</TargetPlatformMinVersion>
+    <RootNamespace>Ricochet.App</RootNamespace>
+    <AssemblyName>Ricochet</AssemblyName>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <Platforms>x64;ARM64</Platforms>
+    <RuntimeIdentifiers>win-x64;win-arm64</RuntimeIdentifiers>
+    <UseWinUI>true</UseWinUI>
+    <!-- LibraryImport (CommandLineToArgvW, SetSuspendState) generates unsafe stubs. -->
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <!--
+      On, despite never being packaged: it also carries compiled XAML and the
+      resource index into a publish. Without it the published app dies the
+      moment it loads App.xaml. WindowsPackageType decides packaging.
+    -->
+    <EnableMsixTooling>true</EnableMsixTooling>
+    <WindowsPackageType>None</WindowsPackageType>
+    <WindowsAppSDKSelfContained>false</WindowsAppSDKSelfContained>
+    <ApplicationIcon>Assets\ricochet.ico</ApplicationIcon>
+    <SelfContained>false</SelfContained>
+    <!-- Program.cs is the entry point, so Velopack and single-instance
+         redirection run before any window exists. -->
+    <DefineConstants>$(DefineConstants);DISABLE_XAML_GENERATED_MAIN</DefineConstants>
+    <!-- Registers the WinRT classes from a module initializer, which the
+         hand-written app.manifest cannot displace. -->
+    <WindowsAppSdkUndockedRegFreeWinRTInitialize>true</WindowsAppSdkUndockedRegFreeWinRTInitialize>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.WindowsAppSDK" Version="2.7.0" />
+    <PackageReference Include="Velopack" Version="1.2.161" />
+    <PackageReference Include="H.NotifyIcon.WinUI" Version="2.4.1" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Ricochet.Core\Ricochet.Core.csproj" />
+  </ItemGroup>
+
+  <!--
+    The Windows App SDK globs Assets into the build output but not into a
+    publish, so they are named here for publish too.
+  -->
+  <ItemGroup>
+    <Content Update="Assets\Fonts\*.ttf" CopyToPublishDirectory="PreserveNewest" />
+    <Content Update="Assets\Fonts\*LICENSE.txt" CopyToPublishDirectory="PreserveNewest" />
+    <Content Update="Assets\*.ico" CopyToPublishDirectory="PreserveNewest" />
+    <Content Update="Assets\ricochet-*.png" CopyToPublishDirectory="PreserveNewest" />
+  </ItemGroup>
+
+</Project>

@@ -1,0 +1,127 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    The stock controls, painted from the tokens.
+
+    WinUI's own templates read their colours from named resources, and a
+    resource of the same name merged after XamlControlsResources wins. This is
+    that list, for every stock control the console still uses: the text and
+    password boxes, the toggle switches, the volume slider, tooltips, and the
+    system accent several of them fall back to.
+
+    Without it those controls drew in Windows' own palette: a white box with
+    white text in it when Windows was set to light, and the person's own
+    Windows accent colour, which is not the store's, everywhere else.
+
+    The accent entries are aliases of AccentBrush rather than copies, so the
+    store's colour reaches them when Design/ThemeBrushes.cs repaints it.
+-->
+<ResourceDictionary
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <!-- The system accent, as the store's. -->
+    <StaticResource x:Key="AccentFillColorDefaultBrush" ResourceKey="AccentBrush" />
+    <StaticResource x:Key="AccentFillColorSecondaryBrush" ResourceKey="AccentBrush" />
+    <StaticResource x:Key="AccentFillColorTertiaryBrush" ResourceKey="AccentBrush" />
+    <StaticResource x:Key="TextOnAccentFillColorPrimaryBrush" ResourceKey="WhiteBrush" />
+
+    <!--
+        Fields: the site's .field. white/5.5 behind, white/12 around, white/20
+        under the pointer, and the accent with a brighter fill when focused.
+        The focused border stays one pixel all the way round; the stock
+        template thickens the bottom edge into an underline, which the site
+        never draws.
+    -->
+    <SolidColorBrush x:Key="FieldFillBrush" Color="#0EFFFFFF" />
+    <SolidColorBrush x:Key="FieldFillFocusedBrush" Color="#16FFFFFF" />
+
+    <StaticResource x:Key="TextControlBackground" ResourceKey="FieldFillBrush" />
+    <StaticResource x:Key="TextControlBackgroundPointerOver" ResourceKey="FieldFillBrush" />
+    <StaticResource x:Key="TextControlBackgroundFocused" ResourceKey="FieldFillFocusedBrush" />
+    <StaticResource x:Key="TextControlBackgroundDisabled" ResourceKey="Film1Brush" />
+    <StaticResource x:Key="TextControlBorderBrush" ResourceKey="Outline12Brush" />
+    <StaticResource x:Key="TextControlBorderBrushPointerOver" ResourceKey="Outline20Brush" />
+    <StaticResource x:Key="TextControlBorderBrushFocused" ResourceKey="AccentBrush" />
+    <StaticResource x:Key="TextControlBorderBrushDisabled" ResourceKey="LineSoftBrush" />
+    <StaticResource x:Key="TextControlForeground" ResourceKey="FgBrush" />
+    <StaticResource x:Key="TextControlForegroundPointerOver" ResourceKey="FgBrush" />
+    <StaticResource x:Key="TextControlForegroundFocused" ResourceKey="FgBrush" />
+    <StaticResource x:Key="TextControlForegroundDisabled" ResourceKey="Fg3Brush" />
+    <StaticResource x:Key="TextControlPlaceholderForeground" ResourceKey="Fg3Brush" />
+    <StaticResource x:Key="TextControlPlaceholderForegroundPointerOver" ResourceKey="Fg3Brush" />
+    <StaticResource x:Key="TextControlPlaceholderForegroundFocused" ResourceKey="Fg3Brush" />
+    <StaticResource x:Key="TextControlPlaceholderForegroundDisabled" ResourceKey="Fg3Brush" />
+    <StaticResource x:Key="TextControlHeaderForeground" ResourceKey="Fg2Brush" />
+    <StaticResource x:Key="TextControlSelectionHighlightColor" ResourceKey="AccentBrush" />
+    <StaticResource x:Key="TextControlButtonForeground" ResourceKey="Fg3Brush" />
+    <StaticResource x:Key="TextControlButtonForegroundPointerOver" ResourceKey="FgBrush" />
+    <StaticResource x:Key="TextControlButtonForegroundPressed" ResourceKey="FgBrush" />
+    <StaticResource x:Key="TextControlButtonBackgroundPointerOver" ResourceKey="Film3Brush" />
+    <StaticResource x:Key="TextControlButtonBackgroundPressed" ResourceKey="Film4Brush" />
+    <Thickness x:Key="TextControlBorderThemeThicknessFocused">1</Thickness>
+
+    <!-- Toggle switches: the accent when on, a quiet outline when off. -->
+    <StaticResource x:Key="ToggleSwitchContentForeground" ResourceKey="Fg2Brush" />
+    <StaticResource x:Key="ToggleSwitchHeaderForeground" ResourceKey="FgBrush" />
+    <StaticResource x:Key="ToggleSwitchFillOff" ResourceKey="Film1Brush" />
+    <StaticResource x:Key="ToggleSwitchFillOffPointerOver" ResourceKey="Film3Brush" />
+    <StaticResource x:Key="ToggleSwitchFillOffPressed" ResourceKey="Film4Brush" />
+    <StaticResource x:Key="ToggleSwitchStrokeOff" ResourceKey="Outline20Brush" />
+    <StaticResource x:Key="ToggleSwitchStrokeOffPointerOver" ResourceKey="AccentHoverEdgeBrush" />
+    <StaticResource x:Key="ToggleSwitchStrokeOffPressed" ResourceKey="AccentHoverEdgeBrush" />
+    <StaticResource x:Key="ToggleSwitchKnobFillOff" ResourceKey="Fg2Brush" />
+    <StaticResource x:Key="ToggleSwitchKnobFillOffPointerOver" ResourceKey="FgBrush" />
+    <StaticResource x:Key="ToggleSwitchKnobFillOffPressed" ResourceKey="FgBrush" />
+    <StaticResource x:Key="ToggleSwitchFillOn" ResourceKey="AccentBrush" />
+    <StaticResource x:Key="ToggleSwitchFillOnPointerOver" ResourceKey="AccentStrongBrush" />
+    <StaticResource x:Key="ToggleSwitchFillOnPressed" ResourceKey="AccentBrush" />
+    <StaticResource x:Key="ToggleSwitchStrokeOn" ResourceKey="AccentBrush" />
+    <StaticResource x:Key="ToggleSwitchKnobFillOn" ResourceKey="WhiteBrush" />
+    <StaticResource x:Key="ToggleSwitchKnobFillOnPointerOver" ResourceKey="WhiteBrush" />
+    <StaticResource x:Key="ToggleSwitchKnobFillOnPressed" ResourceKey="WhiteBrush" />
+
+    <!-- The volume slider. -->
+    <StaticResource x:Key="SliderTrackFill" ResourceKey="Film4Brush" />
+    <StaticResource x:Key="SliderTrackFillPointerOver" ResourceKey="Film4Brush" />
+    <StaticResource x:Key="SliderTrackFillPressed" ResourceKey="Film4Brush" />
+    <StaticResource x:Key="SliderTrackValueFill" ResourceKey="AccentBrush" />
+    <StaticResource x:Key="SliderTrackValueFillPointerOver" ResourceKey="AccentStrongBrush" />
+    <StaticResource x:Key="SliderTrackValueFillPressed" ResourceKey="AccentBrush" />
+    <StaticResource x:Key="SliderThumbBackground" ResourceKey="AccentBrush" />
+    <StaticResource x:Key="SliderThumbBackgroundPointerOver" ResourceKey="AccentStrongBrush" />
+    <StaticResource x:Key="SliderThumbBackgroundPressed" ResourceKey="AccentBrush" />
+    <StaticResource x:Key="SliderOuterThumbBackground" ResourceKey="Panel2Brush" />
+    <StaticResource x:Key="SliderHeaderForeground" ResourceKey="Fg2Brush" />
+
+    <!-- Tooltips: glass-strong, as the site's toasts and menus are. -->
+    <StaticResource x:Key="ToolTipBackground" ResourceKey="Ink2Brush" />
+    <StaticResource x:Key="ToolTipForeground" ResourceKey="FgBrush" />
+    <StaticResource x:Key="ToolTipBorderBrush" ResourceKey="Outline12Brush" />
+
+    <!-- Ricochet: torrent file checkboxes and the schedule's day toggles,
+         in the one blue rather than the system accent. -->
+    <StaticResource x:Key="CheckBoxCheckBackgroundFillChecked" ResourceKey="AccentBrush" />
+    <StaticResource x:Key="CheckBoxCheckBackgroundFillCheckedPointerOver" ResourceKey="AccentStrongBrush" />
+    <StaticResource x:Key="CheckBoxCheckBackgroundFillCheckedPressed" ResourceKey="AccentBrush" />
+    <StaticResource x:Key="CheckBoxCheckBackgroundStrokeChecked" ResourceKey="AccentBrush" />
+    <StaticResource x:Key="CheckBoxCheckBackgroundStrokeCheckedPointerOver" ResourceKey="AccentStrongBrush" />
+    <StaticResource x:Key="CheckBoxCheckGlyphForegroundChecked" ResourceKey="WhiteBrush" />
+    <StaticResource x:Key="CheckBoxCheckGlyphForegroundCheckedPointerOver" ResourceKey="WhiteBrush" />
+    <StaticResource x:Key="CheckBoxCheckGlyphForegroundCheckedPressed" ResourceKey="WhiteBrush" />
+    <StaticResource x:Key="CheckBoxCheckBackgroundFillUnchecked" ResourceKey="Film1Brush" />
+    <StaticResource x:Key="CheckBoxCheckBackgroundStrokeUnchecked" ResourceKey="Outline20Brush" />
+    <StaticResource x:Key="ToggleButtonBackground" ResourceKey="Film1Brush" />
+    <StaticResource x:Key="ToggleButtonBackgroundPointerOver" ResourceKey="Film2Brush" />
+    <StaticResource x:Key="ToggleButtonBorderBrush" ResourceKey="Outline10Brush" />
+    <StaticResource x:Key="ToggleButtonForeground" ResourceKey="Fg2Brush" />
+    <StaticResource x:Key="ToggleButtonBackgroundChecked" ResourceKey="AccentBrush" />
+    <StaticResource x:Key="ToggleButtonBackgroundCheckedPointerOver" ResourceKey="AccentStrongBrush" />
+    <StaticResource x:Key="ToggleButtonBackgroundCheckedPressed" ResourceKey="AccentBrush" />
+    <StaticResource x:Key="ToggleButtonForegroundChecked" ResourceKey="WhiteBrush" />
+    <StaticResource x:Key="ToggleButtonForegroundCheckedPointerOver" ResourceKey="WhiteBrush" />
+    <StaticResource x:Key="ToggleButtonBorderBrushChecked" ResourceKey="AccentEdgeBrush" />
+
+    <!-- The progress ring on a busy button. -->
+    <StaticResource x:Key="ProgressRingForegroundThemeBrush" ResourceKey="WhiteBrush" />
+
+</ResourceDictionary>
