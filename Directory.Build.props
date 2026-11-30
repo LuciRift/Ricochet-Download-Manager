@@ -16,7 +16,7 @@
     <Copyright>Copyright (c) 2026 LuciRift</Copyright>
     <PackageLicenseExpression>MIT</PackageLicenseExpression>
     <RepositoryUrl>https://github.com/LuciRift/Ricochet-Download-Manager</RepositoryUrl>
-    <Version>1.0.0</Version>
+    <Version>1.0.1</Version>
   </PropertyGroup>
 
 </Project>

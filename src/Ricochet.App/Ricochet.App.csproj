@@ -11,6 +11,9 @@
     <TargetPlatformMinVersion>10.0.19041.0</TargetPlatformMinVersion>
     <RootNamespace>Ricochet.App</RootNamespace>
     <AssemblyName>Ricochet</AssemblyName>
+    <!-- The exe keeps its short name; this is what Windows shows for it
+         (taskbar, jump list, Task Manager, file properties). -->
+    <AssemblyTitle>Ricochet Download Manager</AssemblyTitle>
     <ApplicationManifest>app.manifest</ApplicationManifest>
     <Platforms>x64;ARM64</Platforms>
     <RuntimeIdentifiers>win-x64;win-arm64</RuntimeIdentifiers>

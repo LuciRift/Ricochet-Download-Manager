@@ -19,7 +19,7 @@
       pwsh ./build-installer.ps1 -Version 1.1.0 -Runtime win-arm64
 #>
 param(
-  [string]$Version = "1.0.0",
+  [string]$Version = "1.0.1",
   [ValidateSet("win-x64", "win-arm64")]
   [string]$Runtime = "win-x64",
   # Skip launching the published build (CI has no desktop to show it on).
@@ -85,7 +85,7 @@ Write-Host "Packing the installer..." -ForegroundColor Cyan
 # can build a delta update against it.
 vpk pack `
   --packId Ricochet `
-  --packTitle "Ricochet" `
+  --packTitle "Ricochet Download Manager" `
   --packAuthors "LuciRift" `
   --packVersion $Version `
   --packDir $publish `

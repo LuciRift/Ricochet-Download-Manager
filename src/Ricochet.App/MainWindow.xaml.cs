@@ -35,7 +35,7 @@ public sealed partial class MainWindow : Window
         Shell.Notifications.Invoked += (action, value) => RunOnUi(() => OnNotification(action, value));
         Shell.Notifications.Register();
 
-        Title = "Ricochet";
+        Title = "Ricochet Download Manager";
         AppWindow.SetIcon("Assets\\ricochet.ico");
 
         ExtendsContentIntoTitleBar = true;
@@ -128,7 +128,7 @@ public sealed partial class MainWindow : Window
 
             _tray = new TaskbarIcon
             {
-                ToolTipText = "Ricochet",
+                ToolTipText = "Ricochet Download Manager",
                 ContextMenuMode = ContextMenuMode.PopupMenu,
                 ContextFlyout = menu,
                 LeftClickCommand = new Command(ShowAndFocus),
@@ -139,7 +139,7 @@ public sealed partial class MainWindow : Window
             Shell.Notifications.Fallback = (title, text) => _tray?.ShowNotification(title, text);
             Shell.Ticked += () =>
             {
-                if (_tray is not null) _tray.ToolTipText = "Ricochet · " + Shell.Status;
+                if (_tray is not null) _tray.ToolTipText = "Ricochet Download Manager · " + Shell.Status;
             };
         }
         catch (Exception error)
